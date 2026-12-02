@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1db954;
+  --color-secondary: #1ed760;
+  --color-dark: #0a1f12;
+  --color-darker: #050f08;
+  --font-cairo: "Cairo", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-spin-slower: rotate360 28s linear infinite;
+  --animate-float-a: float-a 7s ease-in-out infinite;
+  --animate-float-b: float-b 9s ease-in-out infinite;
+  --animate-blink-soft: blink-soft 2.2s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  @keyframes rotate360 {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes float-a {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-16px);
+    }
+  }
+  @keyframes float-b {
+    0%,
+    100% {
+      transform: translateY(0) rotate(1.5deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(-1.5deg);
+    }
+  }
+  @keyframes blink-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background-color: var(--color-darker);
+  color: #f8f8ff;
+  font-family: var(--font-cairo);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(29, 185, 84, 0.45);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050f08;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1db954, #0d5c2c);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1ed760;
+}
+
+/* Gradient display text */
+.text-grad {
+  background: linear-gradient(120deg, #1db954 5%, #1ed760 55%, #c9f7d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted glass surface */
+.glass {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Keyframes driven by inline styles */
+@keyframes eq {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Film grain texture */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
